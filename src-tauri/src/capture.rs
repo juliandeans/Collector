@@ -54,34 +54,27 @@ pub fn parse_daily_note_path(template: &str) -> String {
         .replace("DD", &now.format("%d").to_string())
 }
 
-pub fn build_note_relative_path(settings: &Settings) -> String {
-    let filename = generate_filename_from_template(&settings.note_filename_template);
-    let notes_folder = render_datetime_template(&settings.notes_folder);
-    let notes_folder = notes_folder.trim_end_matches('/');
-
-    if notes_folder.is_empty() {
-        filename
-    } else {
-        format!("{notes_folder}/{filename}")
-    }
-}
-
-pub fn build_note_relative_path_from_title(title: &str, settings: &Settings) -> String {
-    let sanitized = sanitize_note_title(title);
-    let filename = if sanitized.is_empty() {
-        generate_filename_from_template(&settings.note_filename_template)
-    } else if sanitized.ends_with(".md") {
-        sanitized
-    } else {
-        format!("{}.md", sanitized)
+pub fn build_new_note_relative_path(
+    title: Option<&str>,
+    folder: Option<&str>,
+    settings: &Settings,
+) -> String {
+    let filename = match title.map(sanitize_note_title).filter(|t| !t.is_empty()) {
+        Some(t) if t.ends_with(".md") => t,
+        Some(t) => format!("{t}.md"),
+        None => generate_filename_from_template(&settings.note_filename_template),
     };
 
-    let notes_folder = render_datetime_template(&settings.notes_folder);
-    let notes_folder = notes_folder.trim_end_matches('/');
-    if notes_folder.is_empty() {
+    let folder = match folder {
+        Some(chosen) => chosen.trim().to_string(),
+        None => render_datetime_template(&settings.notes_folder),
+    };
+    let folder = folder.trim_end_matches('/');
+
+    if folder.is_empty() {
         filename
     } else {
-        format!("{}/{}", notes_folder, filename)
+        format!("{folder}/{filename}")
     }
 }
 
@@ -116,7 +109,19 @@ pub fn save_note_at_path(
         content.to_string()
     };
 
-    fs::write(file_path, final_content).map_err(|e| format!("Failed to write note file: {}", e))?;
+    let mut file = fs::OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .open(file_path)
+        .map_err(|e| {
+            if e.kind() == std::io::ErrorKind::AlreadyExists {
+                format!("A note named \"{}\" already exists there", filename)
+            } else {
+                format!("Failed to write note file: {}", e)
+            }
+        })?;
+    std::io::Write::write_all(&mut file, final_content.as_bytes())
+        .map_err(|e| format!("Failed to write note file: {}", e))?;
 
     log::info!("Note saved (file={})", redact_path(file_path));
 

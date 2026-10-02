@@ -110,7 +110,7 @@ fn test_build_note_relative_path_from_title() {
         ..Default::default()
     };
 
-    let path = build_note_relative_path_from_title("My Title", &settings);
+    let path = build_new_note_relative_path(Some("My Title"), None, &settings);
     assert_eq!(path, "Notes/My Title.md");
 }
 
@@ -121,7 +121,7 @@ fn test_build_note_relative_path_from_title_sanitizes_invalid_chars() {
         ..Default::default()
     };
 
-    let path = build_note_relative_path_from_title(r#"My:/\*?"<>| Title"#, &settings);
+    let path = build_new_note_relative_path(Some(r#"My:/\*?"<>| Title"#), None, &settings);
     assert_eq!(path, "Notes/My Title.md");
 }
 
@@ -133,9 +133,53 @@ fn test_build_note_relative_path_from_title_falls_back_when_empty() {
         ..Default::default()
     };
 
-    let path = build_note_relative_path_from_title("///", &settings);
+    let path = build_new_note_relative_path(Some("///"), None, &settings);
     assert!(path.ends_with(".md"));
     assert_ne!(path, ".md");
+}
+
+#[test]
+fn test_new_note_path_uses_chosen_folder() {
+    let settings = Settings {
+        notes_folder: "Notes".to_string(),
+        ..Default::default()
+    };
+    assert_eq!(
+        build_new_note_relative_path(Some("My Title"), Some("Projects/Alpha"), &settings),
+        "Projects/Alpha/My Title.md"
+    );
+    assert_eq!(
+        build_new_note_relative_path(Some("My Title"), Some(""), &settings),
+        "My Title.md"
+    );
+}
+
+#[test]
+fn test_new_note_path_default_folder_renders_date_tokens() {
+    let settings = Settings {
+        notes_folder: "Notes/YYYY".to_string(),
+        ..Default::default()
+    };
+    let path = build_new_note_relative_path(Some("T"), None, &settings);
+    assert!(!path.contains("YYYY"));
+    assert!(path.starts_with("Notes/"));
+    assert!(path.ends_with("/T.md"));
+}
+
+#[test]
+fn test_save_note_at_path_refuses_to_overwrite() {
+    let dir = std::env::temp_dir().join(format!("collector-no-overwrite-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let file = dir.join("Existing.md");
+    std::fs::write(&file, "original").unwrap();
+
+    let settings = Settings::default();
+    let result = save_note_at_path("new text", &file, "Existing.md", &settings);
+
+    assert!(result.is_err());
+    assert_eq!(std::fs::read_to_string(&file).unwrap(), "original");
+    let _ = std::fs::remove_dir_all(&dir);
 }
 
 #[test]

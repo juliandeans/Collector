@@ -180,4 +180,19 @@ mod tests {
 
         let _ = fs::remove_dir_all(vault_dir);
     }
+
+    #[test]
+    fn resolve_vault_write_path_rejects_folder_escape() {
+        let vault_dir = temp_vault_dir();
+        let settings = Settings {
+            vault_path: vault_dir.to_string_lossy().to_string(),
+            ..Default::default()
+        };
+
+        let rel =
+            crate::capture::build_new_note_relative_path(Some("x"), Some("../outside"), &settings);
+        assert!(resolve_vault_write_path(&settings, &rel, true).is_err());
+
+        let _ = fs::remove_dir_all(vault_dir);
+    }
 }
