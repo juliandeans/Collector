@@ -4,6 +4,10 @@ import {
     buildInitialAppSettings,
     applySettingsUpdate,
 } from "../src/lib/app/settingsBridge.js";
+import {
+    prepareNewNote,
+    saveAsNoteAction,
+} from "../src/lib/capture/capture-actions.js";
 
 test("new note settings reach the capture window", () => {
     const initial = buildInitialAppSettings({
@@ -29,3 +33,44 @@ test("new note settings reach the capture window", () => {
     assert.equal(updated.new_note_title_from_heading, true);
     assert.equal(updated.new_note_choose_folder, false);
 });
+
+test("heading becomes title when enabled", () => {
+    assert.deepEqual(prepareNewNote("# Groceries\n\n- milk", true), {
+        title: "Groceries",
+        body: "- milk",
+        error: null,
+    });
+});
+
+test("heading stays in body when disabled", () => {
+    assert.deepEqual(prepareNewNote("# Groceries\n- milk", false), {
+        title: null,
+        body: "# Groceries\n- milk",
+        error: null,
+    });
+});
+
+test("heading without content is an error", () => {
+    assert.equal(prepareNewNote("# Only title", true).error, "Add some content below the title");
+});
+
+test("hashtag without space is not a heading", () => {
+    assert.equal(prepareNewNote("#tag text", true).title, null);
+});
+
+test("saveAsNoteAction passes folder and title to the backend", async () => {
+    const calls = [];
+    await saveAsNoteAction({
+        content: "# T\nbody",
+        useHeadingAsTitle: true,
+        folder: "Projects",
+        invoke: async (cmd, args) => calls.push([cmd, args]),
+        showStatus: () => {},
+        freeBlobUrls: () => {},
+        resetCaptureState: () => {},
+        deferHideCapture: () => {},
+        setLoading: () => {},
+    });
+    assert.deepEqual(calls[0], ["save_as_note", { content: "body", title: "T", folder: "Projects" }]);
+});
+

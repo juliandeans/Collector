@@ -71,11 +71,39 @@ export async function appendToDailyNoteAction({
 }
 
 /**
+ * Split content into an optional title (first "# " heading) and the note body.
+ */
+export function prepareNewNote(content, useHeadingAsTitle) {
+    const trimmed = content.trim();
+    const lines = trimmed.split("\n");
+    const firstLine = lines[0].trimEnd();
+
+    if (!useHeadingAsTitle || !/^#\s+.+/.test(firstLine)) {
+        return { title: null, body: trimmed, error: null };
+    }
+
+    const title = firstLine.replace(/^#+\s+/, "").trim();
+    const rest = lines.slice(1);
+    while (rest.length > 0 && rest[0].trim() === "") {
+        rest.shift();
+    }
+    const body = rest.join("\n").trim();
+
+    return {
+        title,
+        body,
+        error: body ? null : "Add some content below the title",
+    };
+}
+
+/**
  * Action: save current content as a new note.
- * Extracts title from first heading line if present (e.g. "# My Title").
+ * Extracts title from first heading line if enabled (e.g. "# My Title").
  */
 export async function saveAsNoteAction({
     content,
+    useHeadingAsTitle = true,
+    folder = null,
     invoke,
     showStatus,
     freeBlobUrls,
@@ -84,31 +112,17 @@ export async function saveAsNoteAction({
     setLoading,
 }) {
     try {
-        const trimmed = content.trim();
-        const lines = trimmed.split("\n");
-        const firstLine = lines[0].trimEnd();
-
-        let title = null;
-        let body = trimmed;
-
-        if (firstLine.match(/^#\s+.+/)) {
-            title = firstLine.replace(/^#+\s+/, "").trim();
-            const rest = lines.slice(1);
-            while (rest.length > 0 && rest[0].trim() === "") {
-                rest.shift();
-            }
-            body = rest.join("\n").trim();
-        }
-
-        if (title !== null && !body.trim()) {
-            showStatus("Add some content below the title", "error");
+        const { title, body, error } = prepareNewNote(content, useHeadingAsTitle);
+        if (error) {
+            showStatus(error, "error");
             setLoading(false);
             return;
         }
 
         await invoke("save_as_note", {
             content: body,
-            title: title,
+            title,
+            folder: folder ?? null,
         });
         try {
             await invoke("clear_capture_draft");
