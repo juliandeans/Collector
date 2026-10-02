@@ -45,6 +45,8 @@
         vaultPathChanged,
     } from "./lib/vaultNotesRefresh.js";
     import AppendToPicker from "./lib/reader/AppendToPicker.svelte";
+    import CommandPalette from "./lib/reader/CommandPalette.svelte";
+    import { buildFolderEntries } from "./lib/app/folderPicker.js";
     import CaptureWikilinkOverlay from "./lib/capture/CaptureWikilinkOverlay.svelte";
     import CaptureActionBar from "./lib/capture/CaptureActionBar.svelte";
     import CaptureModeButton from "./lib/capture/CaptureModeButton.svelte";
@@ -151,6 +153,35 @@
 
     let brightnessFilter = $derived(computeBrightnessFilter(appSettings.window_brightness));
 
+    let showFolderPicker = $state(false);
+    let folderPickerQuery = $state("");
+    let folderPickerIndex = $state(0);
+    let folderPickerFolders = $state([]);
+    let folderPickerInputRef = $state();
+    let folderPickerEntries = $derived(
+        buildFolderEntries(folderPickerFolders, appSettings.notes_folder),
+    );
+    // Same pattern as refreshCaptureNotes: only the newest response is applied
+    // (ticket), the keyboard selection stays on the same entry by `path`, and a
+    // response that started before a vault switch is dropped.
+    const refreshFolderPickerFolders = createVaultNotesRefresher({
+        fetchNotes: async (mode) => {
+            const vault = appSettings.vault_path;
+            const folders = await invoke("list_vault_folders", { refresh: mode });
+            return vault === appSettings.vault_path ? folders : [];
+        },
+        setNotes: (folders) => {
+            const visible = (entries) =>
+                filterPaletteNotes(entries, folderPickerQuery, autocompleteResults);
+            const selected = visible(folderPickerEntries)[folderPickerIndex];
+            folderPickerFolders = folders;
+            folderPickerIndex = findNoteIndex(
+                visible(buildFolderEntries(folders, appSettings.notes_folder)),
+                selected,
+            );
+        },
+    });
+
     const actions = createCaptureActions({
         invoke,
         getContent: () => content,
@@ -181,6 +212,7 @@
         setIsRestoringDraft: (v) => {
             isRestoringDraft = v;
         },
+        openFolderPicker,
     });
 
     const modifierWatcher = createModifierWatcher({
@@ -365,7 +397,10 @@
                     },
                     freeBlobUrls,
                     resetCaptureState,
-                    closeAppendPicker,
+                    closeAppendPicker: () => {
+                        closeAppendPicker();
+                        closeFolderPicker();
+                    },
                     showStatus,
                     handleSaveAsNote: actions.handleSaveAsNote,
                     setUnlistenReset: (fn) => {
@@ -406,6 +441,8 @@
                         if (vaultChanged) {
                             // Never offer the previous vault's notes for the new vault.
                             appendPickerNotes = [];
+                            showFolderPicker = false;
+                            folderPickerFolders = [];
                             refreshCaptureNotes("ifStale").catch(() => {});
                             refreshIndentUnit();
                         }
@@ -534,8 +571,32 @@
         });
     }
 
+    function openFolderPicker() {
+        if (showFolderPicker) return;
+
+        folderPickerQuery = "";
+        folderPickerIndex = 0;
+        showFolderPicker = true;
+        tick().then(() => folderPickerInputRef?.focus());
+
+        refreshFolderPickerFolders("ifStale").catch((error) => {
+            console.warn("Failed to load vault folders:", error);
+            showStatus("✗ Could not load vault folders", "error");
+        });
+    }
+
+    function closeFolderPicker() {
+        showFolderPicker = false;
+        textareaRef?.focus();
+    }
+
+    function handleFolderSelected(entry) {
+        closeFolderPicker();
+        actions.saveNewNote(entry.folder);
+    }
+
     async function handleKeydown(e) {
-        if (showAppendPicker) return;
+        if (showAppendPicker || showFolderPicker) return;
 
         if (
             handleWikiKeydown({
@@ -613,7 +674,7 @@
     }
 
     async function handleMarkdownShortcut(e) {
-        if (showAppendPicker) return false;
+        if (showAppendPicker || showFolderPicker) return false;
 
         const textarea = textareaRef;
         if (!textarea || e.target !== textarea) return false;
@@ -789,7 +850,7 @@
     class:demo-fake-bg={DEMO_FAKE_BG}
     class:dragging={isDragging}
     class:resizing={isResizing}
-    class:append-picker-open={showAppendPicker}
+    class:append-picker-open={showAppendPicker || showFolderPicker}
     style="
     --app-background: {appSettings.overlay_color};
     --app-font-family: {fontFamilyCss(appSettings.font_family)};
@@ -922,6 +983,30 @@
             returnAppendPickerToStep1();
         }}
         on:close={closeAppendPicker}
+    />
+
+    <CommandPalette
+        open={showFolderPicker}
+        query={folderPickerQuery}
+        notes={filterPaletteNotes(
+            folderPickerEntries,
+            folderPickerQuery,
+            autocompleteResults,
+        )}
+        selectedIndex={folderPickerIndex}
+        showPaths={true}
+        placeholder="Choose folder for new note..."
+        emptyText="No matching folders"
+        bind:inputRef={folderPickerInputRef}
+        onQueryChange={(event) => {
+            folderPickerQuery = event.target.value;
+            folderPickerIndex = 0;
+        }}
+        onSelectIndex={(index) => {
+            folderPickerIndex = index;
+        }}
+        onOpenNote={handleFolderSelected}
+        onClose={closeFolderPicker}
     />
 
     <CaptureLoadingIndicator active={isLoading} />

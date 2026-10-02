@@ -9,6 +9,8 @@
    * @property {any} [notes]
    * @property {number} [selectedIndex]
    * @property {boolean} [showPaths]
+   * @property {string} [placeholder]
+   * @property {string} [emptyText]
    * @property {any} inputRef
    * @property {any} [onSelectIndex]
    * @property {any} [onQueryChange]
@@ -23,6 +25,8 @@
     notes = [],
     selectedIndex = 0,
     showPaths = true,
+    placeholder = "Search vault notes...",
+    emptyText = "No matching notes",
     inputRef = $bindable(),
     onSelectIndex,
     onQueryChange,
@@ -150,7 +154,7 @@
       bind:this={inputRef}
       value={query}
       class="palette-input"
-      placeholder="Search vault notes..."
+      placeholder={placeholder}
       spellcheck="false"
       oninput={handleInput}
       onkeydown={handleKeydown}
@@ -158,7 +162,7 @@
 
     <div class="palette-results" bind:this={resultsRef}>
       {#if notes.length === 0}
-        <div class="palette-empty">No matching notes</div>
+        <div class="palette-empty">{emptyText}</div>
       {:else}
         {#each notes as note, index (note.path)}
           <button

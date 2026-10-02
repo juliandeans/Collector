@@ -3,6 +3,18 @@
 All notable changes to Collector are documented here.  
 Format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [Unreleased]
+
+### Added
+
+#### Capture Window
+
+- Create New Note has two new options (Settings → Capture → New Note Defaults): turn off "Use first heading as note title", and turn on "Choose folder when creating a note" to pick the target vault folder from a searchable list, just like the note picker.
+
+### Fixed
+
+- Create New Note no longer silently overwrites an existing note with the same name; it shows an error instead.
+
 ## [1.3.1] - 2026-09-30
 
 ### Added

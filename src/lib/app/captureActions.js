@@ -1,6 +1,7 @@
 import {
     appendToDailyNoteAction,
     saveAsNoteAction,
+    prepareNewNote,
     closeCaptureAction,
     hideCaptureWhileCollectingAction,
 } from "../capture/capture-actions.js";
@@ -26,6 +27,7 @@ export function createCaptureActions({
     getAppSettings,
     setAppSettings,
     setIsRestoringDraft,
+    openFolderPicker,
 }) {
     function deferHideCapture() {
         setTimeout(async () => {
@@ -65,10 +67,34 @@ export function createCaptureActions({
         const content = getContent();
         if (!content.trim() || getIsLoading()) return;
 
+        const appSettings = getAppSettings?.() ?? {};
+        if (appSettings.new_note_choose_folder && openFolderPicker) {
+            const { error } = prepareNewNote(
+                content,
+                appSettings.new_note_title_from_heading !== false,
+            );
+            if (error) {
+                showStatus(error, "error");
+                return;
+            }
+            openFolderPicker();
+            return;
+        }
+
+        await saveNewNote(null);
+    }
+
+    async function saveNewNote(folder) {
+        const content = getContent();
+        if (!content.trim() || getIsLoading()) return;
+
         setIsLoading(true);
 
+        const appSettings = getAppSettings?.() ?? {};
         await saveAsNoteAction({
             content,
+            useHeadingAsTitle: appSettings.new_note_title_from_heading !== false,
+            folder,
             invoke,
             showStatus,
             freeBlobUrls,
@@ -228,6 +254,7 @@ export function createCaptureActions({
         deferHideCapture,
         handleAppendToDaily,
         handleSaveAsNote,
+        saveNewNote,
         handleClose,
         toggleCaptureMode,
         handleOcrClipboard,
