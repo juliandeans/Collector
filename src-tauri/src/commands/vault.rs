@@ -100,11 +100,10 @@ pub(crate) async fn load_images_batch(
     Ok(results)
 }
 
-#[tauri::command]
-pub(crate) async fn list_vault_notes(
+async fn refresh_vault_index(
     refresh: Option<NoteListRefresh>,
-    state: tauri::State<'_, AppState>,
-) -> Result<Vec<vault_index::NoteEntry>, String> {
+    state: &tauri::State<'_, AppState>,
+) -> Result<(), String> {
     match refresh {
         Some(mode) => {
             vault_index_refresh::refresh_keeping_stale(
@@ -116,8 +115,18 @@ pub(crate) async fn list_vault_notes(
             )
             .await?
         }
-        None => ensure_index(&state, None).await?,
+        None => ensure_index(state, None).await?,
     }
+
+    Ok(())
+}
+
+#[tauri::command]
+pub(crate) async fn list_vault_notes(
+    refresh: Option<NoteListRefresh>,
+    state: tauri::State<'_, AppState>,
+) -> Result<Vec<vault_index::NoteEntry>, String> {
+    refresh_vault_index(refresh, &state).await?;
 
     let index = state.vault_index.read().await;
     let idx = index
@@ -125,6 +134,21 @@ pub(crate) async fn list_vault_notes(
         .ok_or_else(|| "Vault index not available".to_string())?;
 
     Ok(idx.all_notes())
+}
+
+#[tauri::command]
+pub(crate) async fn list_vault_folders(
+    refresh: Option<NoteListRefresh>,
+    state: tauri::State<'_, AppState>,
+) -> Result<Vec<String>, String> {
+    refresh_vault_index(refresh, &state).await?;
+
+    let index = state.vault_index.read().await;
+    let idx = index
+        .as_ref()
+        .ok_or_else(|| "Vault index not available".to_string())?;
+
+    Ok(idx.all_folders())
 }
 
 #[tauri::command]

@@ -402,6 +402,7 @@ fn main() {
             commands::vault::load_image_data_url,
             commands::vault::load_images_batch,
             commands::vault::list_vault_notes,
+            commands::vault::list_vault_folders,
             commands::vault::list_vault_tags,
             commands::capture::get_daily_note_path,
             commands::vault::reindex_vault,

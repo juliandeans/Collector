@@ -10,6 +10,7 @@ pub struct VaultIndex {
     images_by_rel_path: HashMap<String, PathBuf>,
     notes_by_name: HashMap<String, PathBuf>,
     notes_by_rel_path: HashMap<String, PathBuf>,
+    folders: Vec<String>,
     /// The original vault path passed to build(), used for cache invalidation checks.
     pub vault_path: String,
     /// The canonicalized vault path, used for path operations and stripping prefixes.
@@ -35,6 +36,7 @@ impl VaultIndex {
             images_by_rel_path: HashMap::new(),
             notes_by_name: HashMap::new(),
             notes_by_rel_path: HashMap::new(),
+            folders: Vec::new(),
             vault_path: vault_path.to_string(),
             canonical_vault_path: vault_root.to_string_lossy().to_string(),
             built_at: Instant::now(),
@@ -141,6 +143,10 @@ impl VaultIndex {
         notes
     }
 
+    pub fn all_folders(&self) -> Vec<String> {
+        self.folders.clone()
+    }
+
     pub(crate) fn all_note_paths(&self) -> Vec<PathBuf> {
         let mut seen = HashSet::new();
 
@@ -180,6 +186,12 @@ impl VaultIndex {
             }
 
             if file_type.is_dir() {
+                let relative_dir = path
+                    .strip_prefix(vault_root)
+                    .unwrap_or(&path)
+                    .to_string_lossy()
+                    .replace('\\', "/");
+                self.folders.push(relative_dir);
                 self.walk_dir(vault_root, &path)?;
                 continue;
             }
@@ -238,4 +250,26 @@ fn normalize_note_lookup(name: &str) -> String {
         .strip_suffix(".md")
         .unwrap_or(&trimmed)
         .to_lowercase()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn collects_folders_including_empty_and_skips_hidden() {
+        let root = std::env::temp_dir().join(format!("collector-folders-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&root);
+        fs::create_dir_all(root.join("Projects/Alpha")).unwrap();
+        fs::create_dir_all(root.join("Empty")).unwrap();
+        fs::create_dir_all(root.join(".obsidian/plugins")).unwrap();
+        fs::write(root.join("Projects/Alpha/note.md"), "x").unwrap();
+
+        let index = VaultIndex::build(root.to_str().unwrap()).unwrap();
+        let folders = index.all_folders();
+
+        assert_eq!(folders, vec!["Empty", "Projects", "Projects/Alpha"]);
+
+        let _ = fs::remove_dir_all(&root);
+    }
 }
