@@ -66,6 +66,13 @@ export function buildInitialAppSettings(settings) {
         autocomplete_results:
             settings.autocomplete_results ??
             defaultSettings.autocomplete_results,
+        notes_folder: settings.notes_folder ?? defaultSettings.notes_folder,
+        new_note_title_from_heading:
+            settings.new_note_title_from_heading ??
+            defaultSettings.new_note_title_from_heading,
+        new_note_choose_folder:
+            settings.new_note_choose_folder ??
+            defaultSettings.new_note_choose_folder,
         save_to_daily_shortcut: settings.save_to_daily_shortcut ?? "Cmd+Enter",
         save_as_note_shortcut:
             settings.save_as_note_shortcut ?? "Cmd+Shift+Enter",
@@ -128,6 +135,12 @@ export function applySettingsUpdate(current, incoming) {
         show_note_paths: incoming.show_note_paths ?? current.show_note_paths,
         autocomplete_results:
             incoming.autocomplete_results ?? current.autocomplete_results,
+        notes_folder: incoming.notes_folder ?? current.notes_folder,
+        new_note_title_from_heading:
+            incoming.new_note_title_from_heading ??
+            current.new_note_title_from_heading,
+        new_note_choose_folder:
+            incoming.new_note_choose_folder ?? current.new_note_choose_folder,
         save_to_daily_shortcut:
             incoming.save_to_daily_shortcut ?? current.save_to_daily_shortcut,
         save_as_note_shortcut:

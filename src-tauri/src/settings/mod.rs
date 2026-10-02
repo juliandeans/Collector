@@ -92,6 +92,10 @@ pub struct Settings {
     pub edge_excluded_apps: Vec<String>,
     #[serde(default = "default_notes_folder")]
     pub notes_folder: String,
+    #[serde(default = "default_true")]
+    pub new_note_title_from_heading: bool,
+    #[serde(default = "default_false")]
+    pub new_note_choose_folder: bool,
     #[serde(default = "default_save_to_daily_shortcut")]
     pub save_to_daily_shortcut: String,
     #[serde(default = "default_save_as_note_shortcut")]
@@ -243,6 +247,8 @@ impl Default for Settings {
             edge_modifier_keys: Vec::new(),
             edge_excluded_apps: Vec::new(),
             notes_folder: default_notes_folder(),
+            new_note_title_from_heading: default_true(),
+            new_note_choose_folder: default_false(),
             save_to_daily_shortcut: default_save_to_daily_shortcut(),
             save_as_note_shortcut: default_save_as_note_shortcut(),
             append_to_note_shortcut: default_append_to_note_shortcut(),

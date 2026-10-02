@@ -135,3 +135,23 @@ fn settings_with_unknown_rule_types_validate_and_roundtrip() {
     let round: Settings = serde_json::from_str(&serialized).unwrap();
     assert_eq!(round.capture_rules.len(), 1);
 }
+
+#[test]
+fn new_note_options_default_and_old_config_still_deserializes() {
+    let defaults = Settings::default();
+    assert!(defaults.new_note_title_from_heading);
+    assert!(!defaults.new_note_choose_folder);
+
+    let mut value = serde_json::to_value(Settings::default()).unwrap();
+    let object = value.as_object_mut().unwrap();
+    object.remove("new_note_title_from_heading");
+    object.remove("new_note_choose_folder");
+
+    let content = serde_json::to_string(&value).unwrap();
+    let settings: Settings = serde_json::from_str(&content)
+        .expect("old config without new note options must still deserialize");
+
+    assert!(settings.new_note_title_from_heading);
+    assert!(!settings.new_note_choose_folder);
+}
+

@@ -210,6 +210,23 @@
 
     <Section title="New Note Defaults">
         <div class="field">
+            <Checkbox bind:checked={settings.new_note_title_from_heading}>
+                Use first heading as note title
+            </Checkbox>
+            <small>
+                A first line like "# Groceries" becomes the file name and is
+                removed from the note text.
+            </small>
+        </div>
+        <div class="field">
+            <Checkbox bind:checked={settings.new_note_choose_folder}>
+                Choose folder when creating a note
+            </Checkbox>
+            <small>
+                Create New Note first asks which vault folder to save into.
+            </small>
+        </div>
+        <div class="field">
             <label for="notes_folder">Notes Folder</label>
             <input
                 type="text"

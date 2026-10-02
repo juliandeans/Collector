@@ -68,6 +68,8 @@ export const defaultSettings = {
   internal_link_color: "#a78bfa",
   external_link_color: "#60a5fa",
   notes_folder: "Notes",
+  new_note_title_from_heading: true,
+  new_note_choose_folder: false,
   pinned_notes: [],
   save_to_daily_shortcut: "Cmd+Enter",
   save_as_note_shortcut: "Cmd+Shift+Enter",
