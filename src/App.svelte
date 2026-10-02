@@ -571,18 +571,30 @@
         });
     }
 
-    function openFolderPicker() {
+    async function openFolderPicker() {
         if (showFolderPicker) return;
 
         folderPickerQuery = "";
         folderPickerIndex = 0;
         showFolderPicker = true;
-        tick().then(() => folderPickerInputRef?.focus());
 
         refreshFolderPickerFolders("ifStale").catch((error) => {
             console.warn("Failed to load vault folders:", error);
             showStatus("✗ Could not load vault folders", "error");
         });
+
+        // The global Create New Note shortcut also fires while Capture Mode
+        // keeps this window hidden; the picker needs a visible window.
+        try {
+            if (!(await getCurrentWindow().isVisible())) {
+                await invoke("show_capture");
+            }
+        } catch (e) {
+            console.error("Failed to show capture window for folder picker:", e);
+        }
+
+        await tick();
+        folderPickerInputRef?.focus();
     }
 
     function closeFolderPicker() {
