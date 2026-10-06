@@ -246,28 +246,28 @@
 <style>
     .divider {
         border-top: 1px solid var(--settings-border, rgba(0, 0, 0, 0.07));
-        margin: 14px 0 4px;
+        margin: var(--space-14) 0 var(--space-4);
     }
 
     .info-note {
-        margin-top: 14px;
-        padding: 13px 14px;
+        margin-top: var(--space-14);
+        padding: 13px var(--space-14);
         border-radius: 12px;
         border: 1px solid var(--settings-border, rgba(15, 23, 42, 0.08));
         background: rgba(128, 128, 128, 0.05);
     }
 
     .info-note-title {
-        font-size: 12px;
+        font-size: var(--font-size-md);
         font-weight: 600;
         color: var(--settings-label, #111827);
-        margin-bottom: 4px;
+        margin-bottom: var(--space-4);
     }
 
     .info-note p {
         margin: 0;
         color: var(--settings-text-secondary, #6b7280);
-        font-size: 12px;
+        font-size: var(--font-size-md);
         line-height: 1.45;
     }
 </style>

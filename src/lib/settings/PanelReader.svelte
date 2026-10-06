@@ -381,7 +381,7 @@
 <style>
     .field-row {
         display: flex;
-        gap: 12px;
+        gap: var(--space-12);
     }
 
     .field-row .field {
@@ -391,16 +391,16 @@
     .note-list {
         display: flex;
         flex-direction: column;
-        gap: 8px;
-        margin: 10px 0 12px;
+        gap: var(--space-8);
+        margin: var(--space-10) 0 var(--space-12);
     }
 
     .note-list-item {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 12px;
-        padding: 10px 12px;
+        gap: var(--space-12);
+        padding: var(--space-10) var(--space-12);
         border-radius: 10px;
         background: rgba(128, 128, 128, 0.06);
         border: 1px solid var(--settings-border, rgba(0, 0, 0, 0.06));
@@ -422,8 +422,8 @@
     .pinned-note-icons {
         display: flex;
         flex-wrap: wrap;
-        gap: 6px;
-        margin-top: 8px;
+        gap: var(--space-6);
+        margin-top: var(--space-8);
     }
 
     .icon-choice {
@@ -454,7 +454,7 @@
     }
 
     .icon-choice-none {
-        font-size: 14px;
+        font-size: var(--font-size-lg);
         line-height: 1;
     }
 
@@ -466,26 +466,26 @@
     }
 
     .empty-note-list {
-        margin: 10px 0 12px;
-        padding: 12px;
+        margin: var(--space-10) 0 var(--space-12);
+        padding: var(--space-12);
         border-radius: 10px;
         background: rgba(128, 128, 128, 0.06);
         border: 1px dashed var(--settings-border, rgba(0, 0, 0, 0.08));
         color: var(--settings-text-secondary, #6b7280);
-        font-size: 12px;
+        font-size: var(--font-size-md);
     }
 
     .pinned-note-actions {
         display: flex;
         align-items: center;
-        gap: 4px;
+        gap: var(--space-4);
         flex-shrink: 0;
     }
 
     .pinned-note-reorder {
         display: flex;
         flex-direction: column;
-        gap: 2px;
+        gap: var(--space-2);
     }
 
     .pinned-reorder-button {
@@ -496,7 +496,7 @@
         border-radius: 6px;
         background: transparent;
         color: var(--settings-section-title, #9ca3af);
-        font-size: 11px;
+        font-size: var(--font-size-sm);
         line-height: 1;
         cursor: pointer;
         transition:
@@ -530,7 +530,7 @@
 
     .remove-note:hover {
         background: rgba(239, 68, 68, 0.1);
-        color: #dc2626;
+        color: var(--color-danger-text);
     }
 
     @media (max-width: 860px) {
@@ -565,13 +565,13 @@
 
     .picker-input {
         width: 100%;
-        padding: 12px 14px;
+        padding: var(--space-12) var(--space-14);
         border: 0;
         border-bottom: 1px solid var(--settings-border, rgba(0, 0, 0, 0.08));
         background: transparent;
         color: var(--settings-text, inherit);
         font: inherit;
-        font-size: 14px;
+        font-size: var(--font-size-lg);
         outline: none;
         box-sizing: border-box;
     }
@@ -594,9 +594,9 @@
         font: inherit;
         display: flex;
         flex-direction: column;
-        gap: 2px;
+        gap: var(--space-2);
         width: 100%;
-        padding: 8px 14px;
+        padding: var(--space-8) var(--space-14);
         cursor: pointer;
         text-align: left;
         transition: background 0.1s ease;
@@ -613,19 +613,19 @@
 
     .picker-name {
         font-weight: 500;
-        font-size: 13px;
+        font-size: var(--font-size-base);
     }
 
     .picker-path {
-        font-size: 11px;
+        font-size: var(--font-size-sm);
         color: var(--settings-text-secondary, #6b7280);
     }
 
     .picker-empty {
-        padding: 18px 14px;
+        padding: 18px var(--space-14);
         color: var(--settings-text-secondary, #6b7280);
         text-align: center;
-        font-size: 13px;
+        font-size: var(--font-size-base);
     }
 
     .picker-results::-webkit-scrollbar {

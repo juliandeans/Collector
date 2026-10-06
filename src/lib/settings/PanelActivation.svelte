@@ -209,24 +209,24 @@
         <style>
             :global(.section-body > small.edge-conflict-hint) {
                 display: block;
-                font-size: 11px;
+                font-size: var(--font-size-sm);
                 font-weight: 500;
                 color: var(--settings-accent, #8b5cf6);
                 margin-top: 0;
-                margin-bottom: 4px;
-                padding: 6px 14px;
+                margin-bottom: var(--space-4);
+                padding: var(--space-6) var(--space-14);
                 background: rgba(139, 92, 246, 0.08);
                 border-radius: 6px;
             }
 
             :global(.section-body > small.global-note) {
                 display: block;
-                font-size: 11px;
+                font-size: var(--font-size-sm);
                 font-weight: 400;
                 color: var(--settings-text-secondary, #6b7280);
-                margin-top: 4px;
-                margin-bottom: 8px;
-                padding-left: 14px;
+                margin-top: var(--space-4);
+                margin-bottom: var(--space-8);
+                padding-left: var(--space-14);
             }
         </style>
 
@@ -272,21 +272,21 @@
     .modifier-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 8px;
-        margin-top: 6px;
+        gap: var(--space-8);
+        margin-top: var(--space-6);
     }
 
     .delay-toggle-row {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 12px;
+        gap: var(--space-12);
     }
 
     .delay-input {
         display: inline-flex;
         align-items: center;
-        gap: 8px;
+        gap: var(--space-8);
         margin-bottom: 0;
     }
 
@@ -296,13 +296,13 @@
     }
 
     .delay-input span {
-        color: #6b7280;
-        font-size: 12px;
+        color: var(--settings-text-secondary);
+        font-size: var(--font-size-md);
         font-weight: 500;
     }
 
     .modifier-checkbox {
-        padding: 8px 10px;
+        padding: var(--space-8) var(--space-10);
         border: 1.5px solid var(--settings-input-border, rgba(0, 0, 0, 0.1));
         border-radius: 8px;
         transition: all 0.15s;
@@ -322,22 +322,22 @@
 
     .exclusion-list {
         list-style: none;
-        margin: 8px 0;
+        margin: var(--space-8) 0;
         padding: 0;
         display: flex;
         flex-direction: column;
-        gap: 4px;
+        gap: var(--space-4);
     }
 
     .exclusion-item {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 12px;
-        padding: 6px 10px;
+        gap: var(--space-12);
+        padding: var(--space-6) var(--space-10);
         background: rgba(0, 0, 0, 0.04);
         border-radius: 6px;
-        font-size: 13px;
+        font-size: var(--font-size-base);
     }
 
     .exclusion-name {
@@ -349,20 +349,20 @@
         background: none;
         cursor: pointer;
         color: #999;
-        font-size: 11px;
-        padding: 2px 4px;
+        font-size: var(--font-size-sm);
+        padding: var(--space-2) var(--space-4);
         border-radius: 3px;
     }
 
     .exclusion-remove:hover {
-        color: #ef4444;
+        color: var(--color-danger);
         background: rgba(239, 68, 68, 0.1);
     }
 
     .add-app-btn {
-        margin-top: 8px;
-        font-size: 12px;
-        padding: 6px 12px;
+        margin-top: var(--space-8);
+        font-size: var(--font-size-md);
+        padding: var(--space-6) var(--space-12);
         color: var(--settings-btn-text, inherit);
     }
 

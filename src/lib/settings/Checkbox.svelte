@@ -65,7 +65,7 @@
     .checkbox-wrapper {
         display: inline-flex;
         align-items: center;
-        gap: 8px;
+        gap: var(--space-8);
         cursor: pointer;
         user-select: none;
         -webkit-user-select: none;
@@ -120,7 +120,7 @@
     .checkbox-wrapper input:checked ~ .checkbox-visual {
         border-color: var(--settings-accent, #8b5cf6);
         background: var(--settings-accent, #8b5cf6);
-        color: #fff;
+        color: var(--color-on-accent);
     }
 
     /* hover on checked */
@@ -137,7 +137,7 @@
     }
 
     .checkbox-label {
-        font-size: 13px;
+        font-size: var(--font-size-base);
         font-weight: 500;
         color: var(--settings-label, #111827);
         line-height: 1.4;

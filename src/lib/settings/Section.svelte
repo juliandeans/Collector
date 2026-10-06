@@ -21,7 +21,7 @@
 <style>
     section {
         border-top: 1px solid var(--settings-border, rgba(0, 0, 0, 0.07));
-        padding: 0 0 12px 0;
+        padding: 0 0 var(--space-12) 0;
     }
 
     section:first-of-type {
@@ -35,9 +35,9 @@
     .section-header {
         display: flex;
         align-items: center;
-        gap: 6px;
+        gap: var(--space-6);
         width: 100%;
-        padding: 22px 0 6px;
+        padding: 22px 0 var(--space-6);
         border: none;
         background: none;
         cursor: pointer;
@@ -51,7 +51,7 @@
     }
 
     .section-title {
-        font-size: 16px;
+        font-size: var(--font-size-xl);
         font-weight: 600;
         text-transform: uppercase;
         letter-spacing: 0.06em;
@@ -59,6 +59,6 @@
     }
 
     .section-body {
-        padding-top: 2px;
+        padding-top: var(--space-2);
     }
 </style>

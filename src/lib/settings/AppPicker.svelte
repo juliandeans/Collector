@@ -190,12 +190,12 @@
   .picker-search {
     flex: 1;
     min-width: 0;
-    padding: 12px 14px;
+    padding: var(--space-12) var(--space-14);
     border: 0;
     background: transparent;
     color: inherit;
     font: inherit;
-    font-size: 14px;
+    font-size: var(--font-size-lg);
     outline: none;
   }
 
@@ -205,13 +205,13 @@
 
   .choose-btn {
     flex-shrink: 0;
-    margin: 6px;
-    padding: 4px 14px;
+    margin: var(--space-6);
+    padding: var(--space-4) var(--space-14);
     border: 1px solid var(--settings-border, rgba(0, 0, 0, 0.1));
     border-radius: 6px;
     background: var(--settings-btn-bg, rgba(0, 0, 0, 0.07));
     color: var(--settings-btn-text, inherit);
-    font-size: 12px;
+    font-size: var(--font-size-md);
     font-weight: 500;
     cursor: pointer;
     transition: background 0.1s;
@@ -237,10 +237,10 @@
     align-items: center;
     justify-content: space-between;
     width: 100%;
-    padding: 8px 14px;
+    padding: var(--space-8) var(--space-14);
     cursor: pointer;
     text-align: left;
-    font-size: 13px;
+    font-size: var(--font-size-base);
     transition: background 0.1s;
   }
 
@@ -259,25 +259,25 @@
 
   .picker-name {
     font-weight: 500;
-    font-size: 13px;
+    font-size: var(--font-size-base);
   }
 
   .picker-check {
-    color: #22c55e;
-    font-size: 12px;
+    color: var(--color-success);
+    font-size: var(--font-size-md);
   }
 
   .picker-divider {
     height: 3px;
-    margin: 10px 0;
+    margin: var(--space-10) 0;
     background: var(--settings-border, rgba(0, 0, 0, 0.08));
   }
 
   .picker-empty {
-    padding: 18px 14px;
+    padding: 18px var(--space-14);
     color: var(--settings-text-secondary, #6b7280);
     text-align: center;
-    font-size: 13px;
+    font-size: var(--font-size-base);
   }
 
   .picker-results::-webkit-scrollbar {

@@ -286,7 +286,7 @@
 <style>
     .field-row {
         display: flex;
-        gap: 12px;
+        gap: var(--space-12);
     }
 
     .field-row .field {
@@ -294,7 +294,7 @@
     }
 
     .template-editor {
-        margin-top: 8px;
+        margin-top: var(--space-8);
     }
 
     @media (max-width: 860px) {

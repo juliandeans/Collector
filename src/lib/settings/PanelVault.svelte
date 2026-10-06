@@ -94,13 +94,13 @@
 <style>
     .reindex-row {
         display: flex;
-        gap: 8px;
+        gap: var(--space-8);
         align-items: center;
-        margin-top: 8px;
+        margin-top: var(--space-8);
     }
 
     .index-status {
         color: var(--settings-text-secondary, #666);
-        font-size: 11px;
+        font-size: var(--font-size-sm);
     }
 </style>

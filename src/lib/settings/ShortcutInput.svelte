@@ -66,6 +66,7 @@
 
     .shortcut-input {
         width: 100%;
+        /* Keeps room for the clear button even if the shared input padding in settings.css gains specificity. */
         padding-right: 30px !important;
     }
 

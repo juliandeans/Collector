@@ -232,14 +232,14 @@
 <style>
     .color-input {
         display: flex;
-        gap: 8px;
+        gap: var(--space-8);
         align-items: center;
     }
 
     .color-input input[type="color"] {
         width: 40px;
         height: 32px;
-        padding: 2px;
+        padding: var(--space-2);
         border: 1px solid var(--settings-input-border, #ddd);
         border-radius: 4px;
         cursor: pointer;

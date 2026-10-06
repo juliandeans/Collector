@@ -28,7 +28,7 @@
     .slider-row {
         display: flex;
         align-items: center;
-        gap: 10px;
+        gap: var(--space-10);
     }
 
     .slider-track-wrap {
@@ -39,7 +39,7 @@
     .slider-value {
         min-width: 3em;
         text-align: right;
-        font-size: 13px;
+        font-size: var(--font-size-base);
         font-weight: 500;
         color: var(--settings-label, #111827);
         font-variant-numeric: tabular-nums;
@@ -57,7 +57,7 @@
 
     input[type="range"] {
         width: 100%;
-        margin: 4px 0;
+        margin: var(--space-4) 0;
         -webkit-appearance: none;
         appearance: none;
         background: transparent;

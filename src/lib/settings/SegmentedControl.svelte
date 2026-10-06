@@ -25,8 +25,8 @@
 <style>
     .segmented-control {
         display: flex;
-        gap: 2px;
-        padding: 2px;
+        gap: var(--space-2);
+        padding: var(--space-2);
         border: 1.5px solid var(--settings-input-border, rgba(0, 0, 0, 0.15));
         border-radius: 8px;
         background: var(--settings-input-bg, #ffffff);
@@ -34,12 +34,12 @@
 
     .segment {
         flex: 1;
-        padding: 6px 0;
+        padding: var(--space-6) 0;
         border: none;
         border-radius: 6px;
         background: transparent;
         color: var(--settings-label, #111827);
-        font-size: 13px;
+        font-size: var(--font-size-base);
         font-weight: 500;
         font-family: inherit;
         cursor: pointer;
@@ -58,7 +58,7 @@
 
     .segment.active {
         background: var(--settings-accent, #8b5cf6);
-        color: #fff;
+        color: var(--color-on-accent);
     }
 
     .segment:focus-visible {
