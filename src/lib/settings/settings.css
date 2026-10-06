@@ -3,20 +3,20 @@
     flex-direction: column;
     height: 100vh;
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro", sans-serif;
-    font-size: 13px;
+    font-size: var(--font-size-base);
     color: var(--settings-text);
     background: var(--settings-bg);
 }
 
 .settings-container header {
-    padding: 12px 18px;
+    padding: var(--space-12) 18px;
     background: var(--settings-surface);
     backdrop-filter: blur(40px);
     -webkit-backdrop-filter: blur(40px);
     border-bottom: 1px solid var(--settings-border);
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: var(--space-12);
 }
 
 .settings-container header h1 {
@@ -27,12 +27,12 @@
 }
 
 .settings-container .save-indicator {
-    font-size: 11px;
+    font-size: var(--font-size-sm);
     font-weight: 600;
-    padding: 4px 10px;
+    padding: var(--space-4) var(--space-10);
     border-radius: 5px;
-    color: #065f46;
-    background: #d1fae5;
+    color: var(--color-status-success-text);
+    background: var(--color-status-success-bg);
     opacity: 0;
     transition: opacity 0.2s ease;
     letter-spacing: 0.1px;
@@ -43,8 +43,8 @@
 }
 
 .settings-container .save-indicator.error {
-    color: #991b1b;
-    background: #fecaca;
+    color: var(--color-status-error-text);
+    background: var(--color-status-error-bg);
 }
 
 .settings-container main {
@@ -73,14 +73,14 @@
     gap: 0px;
     position: sticky;
     top: 0;
-    padding: 0px 0px 8px 0;
+    padding: 0px 0px var(--space-8) 0;
 }
 
 .settings-container .nav-item {
     display: flex;
     align-items: center;
     width: 100%;
-    padding: 12px 20px;
+    padding: var(--space-12) var(--space-20);
     border-radius: 0;
     border: none;
     background: none;
@@ -104,7 +104,7 @@
 }
 
 .nav-item-label {
-    font-size: 13px;
+    font-size: var(--font-size-base);
     font-weight: 500;
     color: var(--settings-nav-label);
 }
@@ -113,8 +113,8 @@
     min-width: 0;
     min-height: 0;
     overflow-y: auto;
-    padding-left: 24px;
-    padding-right: 24px;
+    padding-left: var(--space-24);
+    padding-right: var(--space-24);
     background: none;
 }
 
@@ -122,11 +122,11 @@
     display: flex;
     flex-direction: column;
     gap: 0;
-    padding-bottom: 12px;
+    padding-bottom: var(--space-12);
 }
 
 .field {
-    margin-bottom: 4px;
+    margin-bottom: var(--space-4);
 }
 
 .field:last-child {
@@ -136,21 +136,21 @@
 .field label,
 .field .field-label {
     display: block;
-    font-size: 13px;
+    font-size: var(--font-size-base);
     font-weight: 500;
     color: var(--settings-label);
     margin-bottom: 5px;
-    padding-top: 12px;
+    padding-top: var(--space-12);
 }
 
 .field small {
     display: block;
-    font-size: 11px;
+    font-size: var(--font-size-sm);
     font-weight: 400;
     color: var(--settings-text-secondary);
-    margin-top: 4px;
-    padding-left: 14px;
-    padding-bottom: 4px;
+    margin-top: var(--space-4);
+    padding-left: var(--space-14);
+    padding-bottom: var(--space-4);
 }
 
 .field small.field-issue {
@@ -159,21 +159,21 @@
 }
 
 .field small.field-issue.error {
-    color: #b44d4d;
+    color: var(--color-issue-error);
 }
 
 .field small.field-issue.warning {
-    color: #9a6a2f;
+    color: var(--color-issue-warning-text);
 }
 
 input[type="text"],
 input[type="number"],
 textarea {
     width: 100%;
-    padding: 9px 12px;
+    padding: 9px var(--space-12);
     border: 1.5px solid var(--settings-input-border);
     border-radius: 6px;
-    font-size: 13px;
+    font-size: var(--font-size-base);
     background: var(--settings-input-bg);
     color: var(--settings-text);
     transition: all 0.2s ease;
@@ -194,10 +194,10 @@ input[type="number"]::-webkit-outer-spin-button {
 select {
     display: block;
     width: 100%;
-    padding: 9px 28px 9px 12px;
+    padding: 9px 28px 9px var(--space-12);
     border: 1.5px solid var(--settings-input-border);
     border-radius: 6px;
-    font-size: 13px;
+    font-size: var(--font-size-base);
     background: var(--settings-input-bg);
     color: var(--settings-text);
     transition: all 0.2s ease;
@@ -218,7 +218,7 @@ textarea {
     resize: vertical;
     min-height: 100px;
     font-family: "SF Mono", Menlo, Monaco, monospace;
-    font-size: 12px;
+    font-size: var(--font-size-md);
 }
 
 input[type="text"]:focus,
@@ -233,33 +233,26 @@ textarea:focus {
 .field:has(.field-issue.error) input[type="number"],
 .field:has(.field-issue.error) textarea,
 .field:has(.field-issue.error) select {
-    border-color: #b44d4d;
-    background: color-mix(in srgb, #b44d4d 5%, var(--settings-input-bg));
+    border-color: var(--color-issue-error);
+    background: color-mix(in srgb, var(--color-issue-error) 5%, var(--settings-input-bg));
 }
 
 .field:has(.field-issue.warning) input[type="text"],
 .field:has(.field-issue.warning) input[type="number"],
 .field:has(.field-issue.warning) textarea,
 .field:has(.field-issue.warning) select {
-    border-color: #a8793f;
-    background: color-mix(in srgb, #a8793f 5%, var(--settings-input-bg));
-}
-
-.section-description {
-    margin: 0 0 14px;
-    color: #6b7280;
-    font-size: 13px;
-    line-height: 1.45;
+    border-color: var(--color-issue-warning);
+    background: color-mix(in srgb, var(--color-issue-warning) 5%, var(--settings-input-bg));
 }
 
 .settings-container footer {
-    padding: 16px 24px;
+    padding: var(--space-16) var(--space-24);
     background: var(--settings-surface);
     backdrop-filter: blur(40px);
     -webkit-backdrop-filter: blur(40px);
     border-top: 1px solid var(--settings-border);
     display: flex;
-    gap: 10px;
+    gap: var(--space-10);
     align-items: center;
 }
 
@@ -268,9 +261,9 @@ textarea:focus {
 }
 
 .settings-container footer button {
-    padding: 8px 16px;
+    padding: var(--space-8) var(--space-16);
     border-radius: 6px;
-    font-size: 13px;
+    font-size: var(--font-size-base);
     font-weight: 500;
     cursor: pointer;
     border: none;
@@ -289,18 +282,18 @@ textarea:focus {
 
 .settings-container .path-picker {
     display: flex;
-    gap: 8px;
+    gap: var(--space-8);
 }
 
 .settings-container .path-picker input {
     flex: 1;
     font-family: "SF Mono", Menlo, Monaco, monospace;
-    font-size: 12px;
+    font-size: var(--font-size-md);
     background: var(--settings-input-bg);
 }
 
 .settings-container .path-picker button {
-    padding: 8px 16px;
+    padding: var(--space-8) var(--space-16);
     white-space: nowrap;
 }
 
@@ -319,7 +312,7 @@ textarea:focus {
     .settings-sidebar {
         overflow-x: auto;
         margin: 0;
-        background: rgba(255, 255, 255, 0.95);
+        background: var(--settings-surface);
         border-right: none;
         padding: 0px;
         gap: 0;
@@ -336,7 +329,7 @@ textarea:focus {
     .settings-container .nav-item {
         width: auto;
         flex-shrink: 0;
-        padding: 10px 14px;
+        padding: var(--space-10) var(--space-14);
         border-bottom: 2px solid transparent;
         border-left: none;
         border-radius: 0;
@@ -344,8 +337,8 @@ textarea:focus {
 
     .settings-content {
         overflow: visible;
-        padding: 20px 20px;
-        background: #f2f2f2;
+        padding: var(--space-20) var(--space-20);
+        background: var(--settings-bg);
     }
 
     .settings-container .nav-item.active {
@@ -369,23 +362,23 @@ textarea:focus {
 /* ── Capture Rules ──────────────────────────────────────────────────── */
 
 .settings-container .capture-rules-empty p {
-    margin: 0 0 10px;
+    margin: 0 0 var(--space-10);
     color: var(--settings-text-secondary, #6b7280);
-    font-size: 13px;
+    font-size: var(--font-size-base);
     line-height: 1.5;
 }
 
 .settings-container .capture-rules-list {
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    margin-bottom: 10px;
+    gap: var(--space-8);
+    margin-bottom: var(--space-10);
 }
 
 .settings-container .capture-rule-item {
     border: 1px solid var(--settings-border, #e5e7eb);
     border-radius: 10px;
-    padding: 10px 12px;
+    padding: var(--space-10) var(--space-12);
     background: var(--settings-surface, #ffffff);
 }
 
@@ -393,20 +386,20 @@ textarea:focus {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 12px;
+    gap: var(--space-12);
 }
 
 .settings-container .capture-rule-name {
-    font-size: 13px;
+    font-size: var(--font-size-base);
     font-weight: 600;
     color: var(--settings-text, #111827);
 }
 
 .settings-container .capture-rule-disabled {
-    margin-left: 6px;
-    padding: 1px 6px;
+    margin-left: var(--space-6);
+    padding: 1px var(--space-6);
     border-radius: 6px;
-    font-size: 10px;
+    font-size: var(--font-size-xs);
     font-weight: 600;
     text-transform: uppercase;
     color: var(--settings-text-secondary, #6b7280);
@@ -414,9 +407,9 @@ textarea:focus {
 }
 
 .settings-container .capture-rule-detail {
-    font-size: 12px;
+    font-size: var(--font-size-md);
     color: var(--settings-text-secondary, #6b7280);
-    margin-top: 2px;
+    margin-top: var(--space-2);
 }
 
 .settings-container .capture-rule-target {
@@ -426,14 +419,14 @@ textarea:focus {
 .settings-container .capture-rule-controls {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: var(--space-6);
     flex-shrink: 0;
 }
 
 .settings-container .capture-rule-reorder {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: var(--space-2);
 }
 
 .settings-container .capture-rule-icon-button {
@@ -444,7 +437,7 @@ textarea:focus {
     border-radius: 5px;
     background: var(--settings-input-bg, #ffffff);
     color: var(--settings-text-secondary, #6b7280);
-    font-size: 10px;
+    font-size: var(--font-size-xs);
     line-height: 1;
     cursor: pointer;
 }
@@ -455,31 +448,31 @@ textarea:focus {
 }
 
 .settings-container .capture-rule-action-button {
-    padding: 4px 10px;
+    padding: var(--space-4) var(--space-10);
     border: 1px solid var(--settings-border, #e5e7eb);
     border-radius: 6px;
     background: var(--settings-input-bg, #ffffff);
     color: var(--settings-text, #111827);
-    font-size: 12px;
+    font-size: var(--font-size-md);
     cursor: pointer;
 }
 
 .settings-container .capture-rule-delete {
-    color: #dc2626;
+    color: var(--color-danger-text);
 }
 
 .settings-container .capture-rule-editor {
-    margin-top: 12px;
-    padding-top: 12px;
+    margin-top: var(--space-12);
+    padding-top: var(--space-12);
     border-top: 1px solid var(--settings-border, #e5e7eb);
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: var(--space-10);
 }
 
 .settings-container .capture-rule-editor-grid {
     display: flex;
-    gap: 12px;
+    gap: var(--space-12);
 }
 
 .settings-container .capture-rule-editor-grid .field {
@@ -488,7 +481,7 @@ textarea:focus {
 
 .settings-container .capture-rule-condition-fields {
     display: flex;
-    gap: 8px;
+    gap: var(--space-8);
 }
 
 .settings-container .capture-rule-condition-fields select {
@@ -518,13 +511,13 @@ textarea:focus {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    gap: 10px;
+    gap: var(--space-10);
     width: 100%;
-    padding: 7px 10px;
+    padding: 7px var(--space-10);
     border: none;
     background: transparent;
     color: var(--settings-text, #111827);
-    font-size: 12px;
+    font-size: var(--font-size-md);
     text-align: left;
     cursor: pointer;
 }
@@ -535,7 +528,7 @@ textarea:focus {
 
 .settings-container .capture-rule-note-option small {
     color: var(--settings-text-secondary, #6b7280);
-    font-size: 10px;
+    font-size: var(--font-size-xs);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -544,20 +537,20 @@ textarea:focus {
 .settings-container .capture-rule-editor-options {
     display: flex;
     flex-wrap: wrap;
-    gap: 14px;
+    gap: var(--space-14);
 }
 
 .settings-container .capture-rule-example {
-    padding: 8px 10px;
+    padding: var(--space-8) var(--space-10);
     border-radius: 8px;
     background: rgba(139, 92, 246, 0.08);
     color: var(--settings-text-secondary, #6b7280);
-    font-size: 12px;
+    font-size: var(--font-size-md);
     line-height: 1.5;
 }
 
 .settings-container .capture-rule-example code {
-    font-size: 11px;
+    font-size: var(--font-size-sm);
     color: var(--settings-text, #111827);
 }
 
