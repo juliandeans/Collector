@@ -114,16 +114,16 @@
     .wikilink-picker-scroll {
         flex: 1 1 auto;
         min-height: 0;
-        margin-block: 2px;
+        margin-block: var(--space-2);
         overflow-y: auto;
     }
 
     .wikilink-picker-item {
         display: flex;
         flex-direction: column;
-        gap: 2px;
+        gap: var(--space-2);
         width: 100%;
-        padding: 8px 12px;
+        padding: var(--space-8) var(--space-12);
         border: 0;
         color: inherit;
         font: inherit;

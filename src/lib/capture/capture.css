@@ -89,8 +89,8 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
-    padding: 4px 12px 6px;
+    gap: var(--space-6);
+    padding: var(--space-4) var(--space-12) var(--space-6);
     flex-shrink: 0;
 }
 

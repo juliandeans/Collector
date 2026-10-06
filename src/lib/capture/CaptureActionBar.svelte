@@ -62,17 +62,17 @@
 <style>
   .action-bar {
     display: flex;
-    gap: 6px;
+    gap: var(--space-6);
     flex-shrink: 0;
   }
 
   .action-btn {
-    padding: 5px 10px;
+    padding: 5px var(--space-10);
     border: 1px solid rgba(255, 255, 255, 0.16);
     border-radius: calc(var(--app-border-radius) / 2);
     background: transparent;
     color: rgba(255, 255, 255, 0.72);
-    font-size: 11px;
+    font-size: var(--font-size-sm);
     font-weight: 500;
     cursor: pointer;
     transition:

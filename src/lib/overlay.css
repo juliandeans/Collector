@@ -64,14 +64,14 @@
 
 .overlay-name {
   color: var(--app-text-color, #ffffff);
-  font-size: 13px;
+  font-size: var(--font-size-base);
   font-weight: 500;
 }
 
 .overlay-path {
   overflow: hidden;
   color: var(--text-secondary);
-  font-size: 10px;
+  font-size: var(--font-size-xs);
   white-space: nowrap;
   text-overflow: ellipsis;
 }

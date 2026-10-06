@@ -57,12 +57,12 @@
   .ocr-badge {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--space-8);
     background: rgba(139, 92, 246, 0.9);
-    color: #ffffff;
-    padding: 8px 16px;
+    color: var(--color-on-accent);
+    padding: var(--space-8) var(--space-16);
     border-radius: 20px;
-    font-size: 13px;
+    font-size: var(--font-size-base);
     font-weight: 600;
     letter-spacing: 0.2px;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
@@ -71,7 +71,7 @@
   .hint-badge {
     background: rgba(30, 30, 30, 0.75);
     color: rgba(255, 255, 255, 0.85);
-    font-size: 12px;
+    font-size: var(--font-size-md);
     font-weight: 500;
     border: 1px solid rgba(255, 255, 255, 0.15);
   }

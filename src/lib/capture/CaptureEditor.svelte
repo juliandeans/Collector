@@ -52,7 +52,7 @@
     flex: 1;
     display: flex;
     flex-direction: column;
-    padding: 12px 16px 16px;
+    padding: var(--space-12) var(--space-16) var(--space-16);
     overflow: hidden;
   }
 

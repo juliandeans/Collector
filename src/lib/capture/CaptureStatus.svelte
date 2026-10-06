@@ -27,13 +27,13 @@
     bottom: 32px;
     left: 50%;
     transform: translateX(-50%);
-    padding: 8px 16px;
+    padding: var(--space-8) var(--space-16);
     background: var(--success-bg);
     -webkit-backdrop-filter: blur(20px);
     backdrop-filter: blur(20px);
     border: 0.5px solid var(--success-border);
     border-radius: 8px;
-    font-size: 12px;
+    font-size: var(--font-size-md);
     font-weight: 600;
     color: var(--success-color);
     animation: fadeInUp 0.2s ease-out;

@@ -41,8 +41,8 @@
 <style>
   .image-gallery {
     display: flex;
-    gap: 8px;
-    padding: 12px 12px 8px;
+    gap: var(--space-8);
+    padding: var(--space-12) var(--space-12) var(--space-8);
     overflow-x: auto;
     overflow-y: hidden;
     flex-shrink: 0;
@@ -94,7 +94,7 @@
     border: none;
     background: rgba(255, 59, 48, 0.9);
     color: white;
-    font-size: 16px;
+    font-size: var(--font-size-xl);
     line-height: 1;
     cursor: pointer;
     display: flex;
@@ -119,7 +119,7 @@
     bottom: 0;
     left: 0;
     right: 0;
-    padding: 4px;
+    padding: var(--space-4);
     background: rgba(0, 0, 0, 0.7);
     color: white;
     font-size: 9px;

@@ -26,13 +26,13 @@
 <style>
     .capture-mode-button {
         flex-shrink: 0;
-        padding: 5px 10px;
+        padding: 5px var(--space-10);
         border: 1px solid rgba(255, 255, 255, 0.16);
         border-radius: calc(var(--app-border-radius) / 2);
         background: transparent;
         color: rgba(255, 255, 255, 0.72);
         font: inherit;
-        font-size: 11px;
+        font-size: var(--font-size-sm);
         font-weight: 500;
         line-height: 1;
         letter-spacing: 0.2px;
@@ -56,6 +56,6 @@
     }
 
     .state-indicator {
-        margin-right: 4px;
+        margin-right: var(--space-4);
     }
 </style>

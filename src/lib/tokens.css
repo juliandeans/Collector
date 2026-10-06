@@ -1,0 +1,47 @@
+/*
+ * Design tokens shared by all three windows (Capture, Reader, Settings).
+ *
+ * Use these instead of raw px values for font-size, margin, padding and gap.
+ * A value that is not on a scale stays raw on purpose (e.g. 9px, 15px, 1px,
+ * odd spacings) — do not round it to the nearest step, that would change the
+ * look. tests/cssTokens.test.js fails when a scale value is written raw.
+ *
+ * Theme colours are NOT here: Capture/Reader get them from src/global.css and
+ * the user's settings (src/lib/app/settingsBridge.js, --app-*), Settings from
+ * src/lib/settings/themes.js (--settings-*). Only colours that are the same in
+ * every theme live below.
+ */
+:root {
+  /* Font sizes */
+  --font-size-xs: 10px;
+  --font-size-sm: 11px;
+  --font-size-md: 12px;
+  --font-size-base: 13px;
+  --font-size-lg: 14px;
+  --font-size-xl: 16px;
+
+  /* Spacing for margin, padding and gap — the number is the size in px */
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-14: 14px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+
+  /* Theme-independent colours */
+  --color-on-accent: #ffffff;          /* text/icons on an accent-coloured fill */
+  --color-danger: #ef4444;             /* destructive hover */
+  --color-danger-text: #dc2626;        /* error/destructive text */
+  --color-success: #22c55e;            /* success mark */
+  --color-issue-error: #b44d4d;        /* settings field validation: error */
+  --color-issue-warning: #a8793f;      /* settings field validation: warning border */
+  --color-issue-warning-text: #9a6a2f; /* settings field validation: warning text */
+  --color-status-success-text: #065f46;
+  --color-status-success-bg: #d1fae5;
+  --color-status-error-text: #991b1b;
+  --color-status-error-bg: #fecaca;
+}

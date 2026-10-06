@@ -15,9 +15,9 @@
            festsitzt. */
         flex-shrink: 0;
         overflow: hidden;
-        padding: 0 16px 2px;
+        padding: 0 var(--space-16) var(--space-2);
         color: var(--accent-color, #8b5cf6);
-        font-size: 11px;
+        font-size: var(--font-size-sm);
         line-height: 1.3;
         text-align: center;
         text-overflow: ellipsis;
