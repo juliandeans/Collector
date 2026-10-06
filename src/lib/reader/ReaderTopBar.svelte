@@ -170,8 +170,8 @@
     align-items: stretch;
     justify-content: flex-start;
     min-height: 40px;
-    padding: 8px 12px 8px;
-    gap: 6px;
+    padding: var(--space-8) var(--space-12) var(--space-8);
+    gap: var(--space-6);
     background: transparent;
     transition:
       filter 0.18s ease,
@@ -183,7 +183,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: var(--space-10);
     width: 100%;
     min-width: 0;
   }
@@ -191,7 +191,7 @@
   .tab-strip {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--space-8);
     min-width: 0;
     flex: 1;
   }
@@ -199,7 +199,7 @@
   .tab-list {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: var(--space-6);
     min-width: 0;
     overflow-x: auto;
     scrollbar-width: none;
@@ -229,10 +229,10 @@
     position: relative;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: var(--space-6);
     width: 100%;
     min-width: 0;
-    padding: 8px 10px 10px;
+    padding: var(--space-8) var(--space-10) var(--space-10);
     border-radius: 10px 10px 0 0;
     color: rgba(255, 255, 255, 0.7);
     cursor: pointer;
@@ -285,7 +285,7 @@
   .topbar-actions {
     display: flex;
     align-items: center;
-    gap: 2px;
+    gap: var(--space-2);
     margin-left: auto;
     flex: 0 0 auto;
     -webkit-app-region: no-drag;
@@ -305,7 +305,7 @@
     stroke: var(--app-text-color, #ffffff);
     opacity: 0.75;
     font: inherit;
-    font-size: 14px;
+    font-size: var(--font-size-lg);
     cursor: pointer;
     transition:
       background var(--transition-fast),

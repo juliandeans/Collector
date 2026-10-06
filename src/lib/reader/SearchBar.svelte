@@ -70,8 +70,8 @@
   .search-bar {
     display: flex;
     align-items: center;
-    gap: 6px;
-    padding: 6px 12px;
+    gap: var(--space-6);
+    padding: var(--space-6) var(--space-12);
     flex-shrink: 0;
     width: 100%;
     border-radius: 10px;
@@ -87,7 +87,7 @@
     background: transparent;
     color: var(--app-text-color, #ffffff);
     font: inherit;
-    font-size: 13px;
+    font-size: var(--font-size-base);
     outline: none;
     -webkit-app-region: no-drag;
   }
@@ -95,7 +95,7 @@
   .search-count {
     min-width: 56px;
     color: var(--text-secondary);
-    font-size: 11px;
+    font-size: var(--font-size-sm);
     text-align: right;
     white-space: nowrap;
   }
@@ -112,7 +112,7 @@
     background: transparent;
     color: var(--text-secondary);
     cursor: pointer;
-    font-size: 12px;
+    font-size: var(--font-size-md);
     transition: background var(--transition-fast);
     -webkit-app-region: no-drag;
   }

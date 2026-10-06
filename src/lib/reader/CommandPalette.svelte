@@ -224,7 +224,7 @@
 
   .palette-input {
     width: 100%;
-    padding: 14px 16px 12px;
+    padding: var(--space-14) var(--space-16) var(--space-12);
     border: 0;
     border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     background: transparent;
@@ -253,9 +253,9 @@
     font: inherit;
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: var(--space-2);
     width: 100%;
-    padding: 8px 12px;
+    padding: var(--space-8) var(--space-12);
     border-radius: 0;
     cursor: pointer;
     text-align: left;
@@ -267,7 +267,7 @@
   }
 
   .palette-empty {
-    padding: 18px 16px;
+    padding: 18px var(--space-16);
     color: rgba(255, 255, 255, 0.58);
     text-align: center;
   }

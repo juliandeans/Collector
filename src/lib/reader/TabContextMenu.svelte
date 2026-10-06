@@ -58,7 +58,7 @@
     display: flex;
     align-items: center;
     min-height: 32px;
-    padding: 8px 10px;
+    padding: var(--space-8) var(--space-10);
     border-radius: 9px;
     text-align: left;
     cursor: pointer;
