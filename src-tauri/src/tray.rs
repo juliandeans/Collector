@@ -21,6 +21,8 @@ pub(crate) fn setup_tray(app: &tauri::App, settings: Settings) -> tauri::Result<
     let _tray = TrayIconBuilder::with_id("main")
         .icon(tauri::image::Image::from_bytes(include_bytes!("../icons/tray-icon.png")).unwrap())
         .menu(&menu)
+        // Left click opens Capture (handle_tray_event); the menu stays on right click.
+        .show_menu_on_left_click(false)
         .on_menu_event(move |app, event| match event.id().as_ref() {
             "quick_capture" => {
                 show_capture_window(app, &settings_for_tray);

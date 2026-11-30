@@ -97,7 +97,7 @@ Collector needs Accessibility access for global shortcuts.
 
 ## Configuration
 
-Open the menu bar icon and choose `Settings...`.
+Right-click the menu bar icon and choose `Settings...`.
 
 ### Path Variables
 
