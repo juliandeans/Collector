@@ -32,6 +32,10 @@ pub struct ProcessedImage {
     pub preview_data_url: String,
 }
 
+/// Serializes "pick a free name + write" so concurrent saves in the same
+/// second never pick the same filename.
+static IMAGE_SAVE_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
 /// Save and compress an image
 /// Returns the relative path for use in Markdown link
 pub fn save_image(source_path: &Path, settings: &Settings) -> Result<SavedImage, String> {
@@ -44,7 +48,10 @@ pub fn save_image(source_path: &Path, settings: &Settings) -> Result<SavedImage,
     fs::create_dir_all(&output_dir)
         .map_err(|e| format!("Failed to create screenshot directory: {}", e))?;
 
-    let output_path = output_dir.join(&filename);
+    // ponytail: one global lock for all image saves; per-folder locks if
+    // saving ever becomes a throughput bottleneck.
+    let _save_guard = IMAGE_SAVE_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+    let output_path = unique_output_path(&output_dir, &filename);
 
     let final_path = compress_and_save(&img, &output_path, settings.compression_max_kb)?;
     let size_bytes = fs::metadata(&final_path)
@@ -166,6 +173,38 @@ fn compress_and_save(
 
         // Reduce quality for next iteration
         quality = quality.saturating_sub(5);
+    }
+}
+
+/// Returns `dir/filename`, or `dir/<stem>-N.<ext>` with the smallest N >= 1
+/// when that name is taken. A name counts as taken if `<stem>.<ext>` or
+/// `<stem>.jpg` exists, because compress_and_save may switch to JPEG.
+pub(crate) fn unique_output_path(dir: &Path, filename: &str) -> PathBuf {
+    let path = Path::new(filename);
+    let stem = path
+        .file_stem()
+        .and_then(|s| s.to_str())
+        .unwrap_or("image")
+        .to_string();
+    let ext = path
+        .extension()
+        .and_then(|e| e.to_str())
+        .unwrap_or("jpg")
+        .to_string();
+    let is_taken = |candidate_stem: &str| {
+        dir.join(format!("{}.{}", candidate_stem, ext)).exists()
+            || dir.join(format!("{}.jpg", candidate_stem)).exists()
+    };
+    if !is_taken(&stem) {
+        return dir.join(format!("{}.{}", stem, ext));
+    }
+    let mut n: u32 = 1;
+    loop {
+        let candidate = format!("{}-{}", stem, n);
+        if !is_taken(&candidate) {
+            return dir.join(format!("{}.{}", candidate, ext));
+        }
+        n += 1;
     }
 }
 
@@ -340,5 +379,38 @@ mod tests {
         assert!(is_supported_image(Path::new("test.JPEG")));
         assert!(!is_supported_image(Path::new("test.pdf")));
         assert!(!is_supported_image(Path::new("test.txt")));
+    }
+
+    fn temp_dir_for(name: &str) -> std::path::PathBuf {
+        let dir =
+            std::env::temp_dir().join(format!("collector-unique-{}-{}", name, std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        dir
+    }
+
+    #[test]
+    fn unique_output_path_keeps_free_name() {
+        let dir = temp_dir_for("free");
+        assert_eq!(unique_output_path(&dir, "shot.jpg"), dir.join("shot.jpg"));
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn unique_output_path_adds_suffix_when_taken() {
+        let dir = temp_dir_for("taken");
+        std::fs::write(dir.join("shot.jpg"), b"x").unwrap();
+        std::fs::write(dir.join("shot-1.jpg"), b"x").unwrap();
+        assert_eq!(unique_output_path(&dir, "shot.jpg"), dir.join("shot-2.jpg"));
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn unique_output_path_treats_jpg_fallback_as_taken() {
+        // compress_and_save may turn "shot.png" into "shot.jpg"
+        let dir = temp_dir_for("fallback");
+        std::fs::write(dir.join("shot.jpg"), b"x").unwrap();
+        assert_eq!(unique_output_path(&dir, "shot.png"), dir.join("shot-1.png"));
+        let _ = std::fs::remove_dir_all(&dir);
     }
 }
