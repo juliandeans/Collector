@@ -146,6 +146,7 @@
     invoke,
     getAppSettings: () => appSettings,
     getEditorComponent: () => editorComponent,
+    getActiveNotePath: () => (fileMissing ? null : activeTab?.path ?? null),
     showStatus,
     setIsDragging: (value) => { isDragging = value; },
     setIsOcrLoading: (value) => { isOcrLoading = value; },
@@ -746,7 +747,7 @@
   <!-- Bottom bar disabled. Re-enable when back navigation is needed. -->
   <StatusToast message={statusMessage} type={statusType} />
   <ResizeHandle onResizeStart={armResize} />
-  <OcrDropOverlay show={isDragging} isOcrActive={isOcrModifierHeld} hint={`Hold ${modifierSymbol} to extract text`} />
+  <OcrDropOverlay show={isDragging} isOcrActive={isOcrModifierHeld} hint={`Drop to insert image · hold ${modifierSymbol} to extract text`} />
 </div>
 
 {#if showAutocomplete && autocompleteResults.length > 0}

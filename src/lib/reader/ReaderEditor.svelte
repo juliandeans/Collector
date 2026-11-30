@@ -12,10 +12,13 @@
     import { createBlockManager } from "./editorBlockManager.js";
     import { createEditorAutocompleteManager } from "./editorAutocompleteManager.js";
     import {
+        findTopLevelBlockAt,
         handleEditorMouseDown as onEditorMouseDown,
         handleEditorPaste as onEditorPaste,
+        insertMarkdownBlocksAfter,
         insertPlainTextAtSelection,
     } from "./editorMouseAndPaste.js";
+    import { setCachedImageSrc } from "./imageProcessing.js";
     import { handleListKey } from "./editorListKeys.js";
 
     import "./reader-editor.css";
@@ -324,6 +327,30 @@
         if (!insertPlainTextAtSelection(text, editorRef)) return false;
         onChange?.();
         autocompleteManager.checkAutocomplete();
+        return true;
+    }
+
+    export function captureDropTarget(x, y) {
+        // Finalize first: finalizing replaces the active block element, which
+        // would otherwise invalidate the captured target.
+        blockManager.finalizeActiveBlock();
+        return { blockEl: findTopLevelBlockAt(editorRef, x, y) };
+    }
+
+    export function insertImageBlocks(images, target) {
+        if (!editorRef || !images?.length) return false;
+        for (const image of images) {
+            if (image.filename && image.previewDataUrl) {
+                setCachedImageSrc(image.filename, image.previewDataUrl);
+            }
+        }
+        const last = insertMarkdownBlocksAfter(
+            editorRef,
+            target?.blockEl ?? null,
+            images.map((image) => image.markdown),
+        );
+        if (!last) return false;
+        onChange?.();
         return true;
     }
 

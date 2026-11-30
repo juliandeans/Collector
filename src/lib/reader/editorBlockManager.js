@@ -1,6 +1,17 @@
 import { elementToMarkdownLine } from "./editorSerialization.js";
 import { applyDataStyles, markdownLineToHtml } from "./contentProcessing.js";
 
+/** Direct child of editorRef that contains `node`, or null. */
+export function topLevelBlockOf(editorRef, node) {
+  if (!editorRef || !node) return null;
+  let el = node.nodeType === Node.TEXT_NODE ? node.parentElement : node;
+  if (!el || el === editorRef || !editorRef.contains(el)) return null;
+  while (el && el.parentElement !== editorRef) {
+    el = el.parentElement;
+  }
+  return el ?? null;
+}
+
 export function placeCursorAtEnd(el) {
   if (!el) return;
 
@@ -84,12 +95,9 @@ export function createBlockManager({
     if (anchorEl?.closest?.(".wikilink")) return;
     if (!editorRef.contains(node)) return;
 
-    let el = anchorEl;
-    while (el && el !== editorRef && el.parentElement !== editorRef) {
-      el = el.parentElement;
-    }
+    const el = topLevelBlockOf(editorRef, anchorEl);
 
-    if (!el || el === editorRef || el === activeParagraphEl) return;
+    if (!el || el === activeParagraphEl) return;
     if (el.classList?.contains("codeblock-pill")) return;
 
     switchActiveBlock(el);

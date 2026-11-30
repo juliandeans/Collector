@@ -5,6 +5,12 @@ import {
   isOcrModifierActive,
   normalizeOcrError,
 } from "../ocr/ocrClient.js";
+import { isSupportedImage } from "../utils.js";
+
+function insertedMessage(count, failed) {
+  const base = count === 1 ? "Image inserted" : `${count} images inserted`;
+  return failed > 0 ? `${base} (${failed} failed)` : base;
+}
 
 const SUPPORTED_EXTS = [
   "png",
@@ -23,6 +29,7 @@ export function createReaderOcr({
   invoke,
   getAppSettings,
   getEditorComponent,
+  getActiveNotePath,
   showStatus,
   setIsDragging,
   setIsOcrLoading,
@@ -51,6 +58,66 @@ export function createReaderOcr({
     }
   }
 
+  async function insertDroppedImages(paths, position) {
+    const imagePaths = paths.filter((path) => isSupportedImage(path));
+    if (imagePaths.length === 0) {
+      showStatus("No supported image files found", "error", 2400);
+      return;
+    }
+
+    const notePath = getActiveNotePath?.() ?? null;
+    if (!notePath) {
+      showStatus("Open a note to insert images", "error", 2400);
+      return;
+    }
+
+    // Capture the target before any await: the user may scroll or switch
+    // notes while images are being saved. wry reports window points on
+    // macOS, so the position is used as-is (no devicePixelRatio division).
+    const editor = getEditorComponent();
+    const target = editor?.captureDropTarget?.(position?.x ?? 0, position?.y ?? 0) ?? {
+      blockEl: null,
+    };
+
+    const images = [];
+    let failed = 0;
+    for (const filePath of imagePaths) {
+      try {
+        const result = await invoke("save_image", { filePath });
+        images.push({
+          markdown: result.markdown,
+          filename: result.filename,
+          previewDataUrl: result.preview_data_url ?? "",
+        });
+      } catch {
+        failed++;
+      }
+    }
+
+    if (images.length === 0) {
+      showStatus("Failed to insert images", "error", 2400);
+      return;
+    }
+
+    if ((getActiveNotePath?.() ?? null) !== notePath) {
+      showStatus(
+        images.length === 1
+          ? "Image saved, but the note changed – not inserted"
+          : "Images saved, but the note changed – not inserted",
+        "error",
+        3200,
+      );
+      return;
+    }
+
+    const inserted = getEditorComponent()?.insertImageBlocks?.(images, target);
+    if (inserted) {
+      showStatus(insertedMessage(images.length, failed), "success", 1500);
+    } else {
+      showStatus("Failed to insert images", "error", 2400);
+    }
+  }
+
   async function handleDragDropEvent(event) {
     const payload = event?.payload;
     if (!payload) return;
@@ -74,8 +141,8 @@ export function createReaderOcr({
       const appSettings = getAppSettings();
       const isOcr = isOcrModifierActive(modifierFlags, appSettings?.ocr_drag_modifier);
 
-      // Reader ignores image drop without OCR modifier
       if (!isOcr) {
+        await insertDroppedImages(paths, payload.position);
         return;
       }
 

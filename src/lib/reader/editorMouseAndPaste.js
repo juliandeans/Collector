@@ -1,5 +1,5 @@
-import { normalizeNewlines } from "./contentProcessing.js";
-import { placeCursorAtEnd } from "./editorBlockManager.js";
+import { applyDataStyles, markdownLineToHtml, normalizeNewlines } from "./contentProcessing.js";
+import { placeCursorAtEnd, topLevelBlockOf } from "./editorBlockManager.js";
 
 export function insertPlainTextAtSelection(text, editorRef) {
   if (!editorRef) return false;
@@ -72,4 +72,35 @@ export function handleEditorPaste(event, editorRef, { onChange, checkAutocomplet
 
   onChange?.();
   checkAutocomplete?.();
+}
+
+/** Top-level editor block under the viewport point, or null. */
+export function findTopLevelBlockAt(editorRef, x, y) {
+  if (!editorRef) return null;
+  return topLevelBlockOf(editorRef, document.elementFromPoint(x, y));
+}
+
+/**
+ * Inserts one block per markdown line after `afterEl` (in order), or at the
+ * end when `afterEl` is no longer inside the editor. Returns the last block.
+ */
+export function insertMarkdownBlocksAfter(editorRef, afterEl, markdownLines) {
+  if (!editorRef || markdownLines.length === 0) return null;
+  let anchor = afterEl && editorRef.contains(afterEl) ? afterEl : null;
+  let last = null;
+  for (const line of markdownLines) {
+    const temp = document.createElement("div");
+    temp.innerHTML = markdownLineToHtml(line);
+    const block = temp.firstElementChild;
+    if (!block) continue;
+    applyDataStyles(block);
+    if (anchor) {
+      anchor.after(block);
+    } else {
+      editorRef.append(block);
+    }
+    anchor = block;
+    last = block;
+  }
+  return last;
 }
