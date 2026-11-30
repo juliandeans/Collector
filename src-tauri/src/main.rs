@@ -173,6 +173,7 @@ fn main() {
 
             tray::setup_tray(app, settings.clone())?;
             tray::spawn_update_watcher(app_handle.clone());
+            std::thread::spawn(ocr::warm_up);
 
             let detector = edge_detector.clone();
             let app_handle_edge = app_handle.clone();

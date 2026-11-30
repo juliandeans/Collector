@@ -421,6 +421,23 @@ pub fn recognize_text_from_bytes(bytes: &[u8]) -> Result<OcrResult, String> {
     }
 }
 
+/// Loads the Vision text-recognition model once in the background so the
+/// first user OCR after a reboot or macOS update is not slowed down by the
+/// model cold start (measured ~26 s on macOS 27, later calls ~0.1 s).
+#[cfg(target_os = "macos")]
+pub fn warm_up() {
+    let started = std::time::Instant::now();
+    let result = recognize_text_from_bytes(include_bytes!("../assets/ocr-warmup.png"));
+    log::info!(
+        "OCR warm-up finished in {} ms (ok={})",
+        started.elapsed().as_millis(),
+        result.is_ok()
+    );
+}
+
+#[cfg(not(target_os = "macos"))]
+pub fn warm_up() {}
+
 #[cfg(not(target_os = "macos"))]
 pub fn recognize_text_from_bytes(_bytes: &[u8]) -> Result<OcrResult, String> {
     Err("OCR is only supported on macOS".to_string())
