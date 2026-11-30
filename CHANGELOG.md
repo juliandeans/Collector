@@ -3,7 +3,7 @@
 All notable changes to Collector are documented here.  
 Format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
-## [1.3.2] - 2026-10-02
+## [1.3.2] - 2026-12-01
 
 ### Added
 
@@ -11,9 +11,26 @@ Format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 - Create New Note has two new options (Settings → Capture → New Note Defaults): turn off "Use first heading as note title", and turn on "Choose folder when creating a note" to pick the target vault folder from a searchable list, just like the note picker.
 
+#### Reader
+
+- Drag images into the Reader to add them to the open note: they are saved
+  like in the Capture window and inserted where you drop them. Hold Option
+  (or your OCR modifier) while dropping to extract text instead, as before.
+
+### Changed
+
+- Left-click the menu bar icon to open the Capture window; the menu is now on
+  right click.
+- Text extraction (OCR) is ready right after launch: on macOS 27 the first
+  extraction after a restart could take about 20 seconds.
+- Updated to Tauri 2.12 for macOS 27 compatibility.
+
 ### Fixed
 
 - Create New Note no longer silently overwrites an existing note with the same name; it shows an error instead.
+- Images saved within the same second (e.g. several images dropped at once)
+  no longer overwrite each other.
+- Settings in dark mode now lay out correctly in narrow windows.
 
 ## [1.3.1] - 2026-09-30
 
