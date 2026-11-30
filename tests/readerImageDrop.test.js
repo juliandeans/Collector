@@ -2,15 +2,17 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { createReaderOcr } from "../src/lib/reader/readerOcr.js";
 
-function setup({ modifiers = {}, notePaths = ["Notes/a.md"], saveFails = [] } = {}) {
+function setup({ modifiers = {}, activeNote = "Notes/a.md", noteAfterSave = null, saveFails = [] } = {}) {
     const calls = { save: [], insert: [], status: [], target: [] };
-    let pathIndex = 0;
+    let currentNote = activeNote;
     const invoke = async (cmd, args) => {
         if (cmd === "get_modifier_flags") {
             return { alt: false, shift: false, ctrl: false, meta: false, ...modifiers };
         }
         if (cmd === "save_image") {
             calls.save.push(args.filePath);
+            // Simulates the user switching notes while the image is saving.
+            if (noteAfterSave !== null) currentNote = noteAfterSave;
             if (saveFails.includes(args.filePath)) throw new Error("disk full");
             const name = args.filePath.split("/").pop().replace(/\.\w+$/, ".jpg");
             return {
@@ -40,7 +42,7 @@ function setup({ modifiers = {}, notePaths = ["Notes/a.md"], saveFails = [] } = 
         invoke,
         getAppSettings: () => ({ ocr_drag_modifier: "Option" }),
         getEditorComponent: () => editor,
-        getActiveNotePath: () => notePaths[Math.min(pathIndex++, notePaths.length - 1)],
+        getActiveNotePath: () => currentNote,
         showStatus: (msg) => calls.status.push(msg),
         setIsDragging: () => {},
         setIsOcrLoading: () => {},
@@ -79,7 +81,7 @@ test("no supported image saves nothing", async () => {
 });
 
 test("no open note saves nothing", async () => {
-    const { calls, drop } = setup({ notePaths: [null] });
+    const { calls, drop } = setup({ activeNote: null });
     await drop(["/tmp/a.png"]);
     assert.deepEqual(calls.save, []);
     assert.deepEqual(calls.insert, []);
@@ -87,7 +89,7 @@ test("no open note saves nothing", async () => {
 });
 
 test("note switched while saving does not insert", async () => {
-    const { calls, drop } = setup({ notePaths: ["Notes/a.md", "Notes/b.md"] });
+    const { calls, drop } = setup({ noteAfterSave: "Notes/b.md" });
     await drop(["/tmp/a.png"]);
     assert.deepEqual(calls.save, ["/tmp/a.png"]);
     assert.deepEqual(calls.insert, []);
